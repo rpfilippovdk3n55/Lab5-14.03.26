@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Converted from Markdown</title>
+  <style>
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
+      line-height: 1.6; 
+      max-width: 800px; 
+      margin: 0 auto; 
+      padding: 20px;
+      color: #333;
+    }
+    h1, h2, h3 { color: #333; margin-top: 1.5em; margin-bottom: 0.5em; }
+    h1 { font-size: 2em; }
+    h2 { font-size: 1.5em; }
+    h3 { font-size: 1.2em; }
+    code { 
+      background: #f4f4f4; 
+      padding: 2px 4px; 
+      border-radius: 3px; 
+      font-family: 'Courier New', monospace;
+    }
+    pre { 
+      background: #f4f4f4; 
+      padding: 15px; 
+      border-radius: 5px; 
+      overflow-x: auto;
+      font-family: 'Courier New', monospace;
+      line-height: 1.4;
+    }
+    blockquote { 
+      border-left: 4px solid #ddd; 
+      margin: 1em 0; 
+      padding-left: 20px; 
+      color: #666;
+      font-style: italic;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1em 0;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    th {
+      background-color: #f5f5f5;
+      font-weight: bold;
+    }
+    ul, ol {
+      margin: 1em 0;
+      padding-left: 2em;
+    }
+    li {
+      margin: 0.5em 0;
+    }
+  </style>
+</head>
+<body>
+<h1>Презентация</h1>
+<h1>Лабораторная работа №5</h1>
+<h2>Менеджер паролей pass и chezmoi</h2>
+<p>Студент: Филиппов Рудольф 
+Группа: НБИбд-02-25
+Преподователь: Кулябов Дмитрий Сергеевич 
+Дата: 13.04.26</p>
+<h1>Цель работы</h1>
+<p>Изучить: </p>
+<ul>
+<li>менеджер паролей <strong>pass</strong> </li>
+<li>систему управления конфигурациями <strong>chezmoi</strong> </li>
+<li>использование Git для синхронизации настроек</li>
+</ul>
+<hr>
+<h1>Менеджер паролей pass</h1>
+<p>Pass - стандартный менеджер паролей для Unix.</p>
+<p>Особенности: </p>
+<ul>
+<li>хранение в файловой системе </li>
+<li>шифрование с помощью GPG </li>
+<li>простая структура </li>
+<li>интеграция с Git</li>
+</ul>
+<hr>
+<h1>Структура хранилища</h1>
+<p>Пример записей: </p>
+<p>example.com.pgp
+example.com/user.pgp
+<a href="mailto:user@example.com.pgp">user@example.com.pgp</a>
+example.com:22.pgp</p>
+<pre><code class="language-код">
+Структура определяется пользователями. 
+
+___
+
+# Реализация pass 
+
+Основные реализации: 
+
+- pass 
+- gopass 
+
+Интерфейсы:
+
+- qtpass 
+- webpass
+- gopass-ui
+
+___
+
+# Установка pass 
+
+Установка: 
+```bash 
+sudo dnf install pad pass-otp
+
+```код 
+
+Проверка:
+```bash
+pass -version 
+
+код
+
+---
+
+# Создание GPG ключа
+
+Просмотр ключей:
+```bash
+gpg - list-secret-keys
+
+```код
+
+Создание ключа:
+```bash
+gpg -full-generate-key
+
+```код
+
+---
+
+# Инициализация pass
+```bash
+pass init
+
+```код
+
+Создаётся каталог:
+```bash
+~ password-store
+
+```код
+
+---
+
+# Добавление пароля
+
+Добавление:
+```bash
+pass insert example.com/user
+
+```код
+
+Просмотр:
+```bash
+
+pass example.com/user
+
+```код
+
+___
+ 
+# Система chezmoi
+
+chezmoi используется для:
+
+-﻿﻿ хранения dotfiles
+-﻿﻿ синхронизации настроек
+- ﻿﻿настройки новой системы
+
+# Установка chezmoi
+```код
+sh-c&quot;$(wget -qO-chezmoi.io/get)&quot;
+
+```код
+
+Проверка:
+
+chezmoi -version
+
+```код
+___
+
+# Инициализация
+
+chezmoi init git@github.com:/dotfiles.git
+
+```код
+
+___
+
+# Применение конфигурации
+
+chezmoi diff 
+chezmoi apply
+
+```код 
+
+___
+
+# Настройка новой машины
+
+Одной командой:
+
+chezmoi init -apply https://github.com// dotfiles.git
+
+```код 
+
+---
+
+# Вывод
+
+В ходе работы изучены:
+
+- менеджер паролей pass
+- шифрование GPG
+- система управления конфигурациями chezmoi
+- синхронизация через Git
+
+---
+
+
+</code></pre>
+
+</body>
+</html>

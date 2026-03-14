@@ -1,0 +1,345 @@
+﻿
+      <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+      <head>
+        <meta charset='utf-8'>
+        <title>Converted from Markdown</title>
+        <!--[if gte mso 9]>
+        <xml>
+          <w:WordDocument>
+            <w:View>Print</w:View>
+            <w:Zoom>90</w:Zoom>
+            <w:DoNotPromptForConvert/>
+            <w:DoNotShowInsertAsIcon/>
+          </w:WordDocument>
+        </xml>
+        <![endif]-->
+        <style>
+          @page {
+            size: A4;
+            margin: 2.54cm;
+          }
+          body { 
+            font-family: 'Times New Roman', serif; 
+            font-size: 12pt;
+            line-height: 1.5; 
+            margin: 0;
+            padding: 0;
+            color: #000;
+          }
+          h1 { font-size: 18pt; font-weight: bold; margin: 12pt 0 6pt 0; }
+          h2 { font-size: 16pt; font-weight: bold; margin: 12pt 0 6pt 0; }
+          h3 { font-size: 14pt; font-weight: bold; margin: 12pt 0 6pt 0; }
+          p { margin: 6pt 0; }
+          code { 
+            font-family: 'Courier New', monospace;
+            background-color: #f5f5f5;
+            padding: 2pt;
+            border: 1pt solid #ddd;
+          }
+          pre { 
+            font-family: 'Courier New', monospace;
+            background-color: #f5f5f5;
+            padding: 6pt;
+            border: 1pt solid #ddd;
+            margin: 6pt 0;
+            white-space: pre-wrap;
+          }
+          blockquote { 
+            border-left: 3pt solid #ccc;
+            margin: 6pt 0;
+            padding-left: 12pt;
+            font-style: italic;
+          }
+          table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 6pt 0;
+          }
+          th, td {
+            border: 1pt solid #000;
+            padding: 3pt 6pt;
+            text-align: left;
+          }
+          th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+          }
+          ul, ol {
+            margin: 6pt 0;
+            padding-left: 24pt;
+          }
+          li {
+            margin: 3pt 0;
+          }
+        </style>
+      </head>
+      <body>
+        <h1>Лабораторная работа №5</h1>
+<h2>Настройка рабочей среды: менеджер паролей pass и управление конфигурацией chezmoi</h2>
+<p><strong>Студент:</strong> Филиппов Рудольф Павлович 
+<strong>Группа:</strong> НБИбд-02-25
+<strong>Преподователь:</strong> Кулябов Дмитрий Сергеевич 
+<strong>Дата выполнения:</strong> 13.03.2026</p>
+<h1>1. Цель работы</h1>
+<p>Изучить принципы работы менеджера паролей <strong>pass</strong>, а также освоить систему управления конфигурационными файлами <strong>chezmoi</strong> для настройки и синхронизации пользовательской среды между несколькими машинами.</p>
+<hr>
+<h1>2. Теоретическая часть</h1>
+<h2>2.1 Менеджер паролей pass</h2>
+<p><strong>pass</strong> - это менеджер паролей, реализованный в рамках философии Unix.</p>
+<p>Основные характеристики: </p>
+<ul>
+<li>хранение данных в виде файлов и каталогов </li>
+<li>шифрование файлов с использованием <strong>GPG</strong></li>
+<li>возможность синхронизации через <strong>Git</strong></li>
+<li>простая интеграция с другими программами</li>
+</ul>
+<p>Pass также называют <strong>The Standard Unix Password Manager</strong>.</p>
+<hr>
+<h2>2.2 Основные свойства</h2>
+<p>Основные особенности:</p>
+<ul>
+<li>пароли хранятся в файловой системе </li>
+<li>каждый пароль хранится в отдельном файле </li>
+<li>файлы зашифрованы с помощью <strong>GPG</strong></li>
+<li>структура каталогов может быть произвольной</li>
+</ul>
+<hr>
+<h2>2.3 Структура базы паролей</h2>
+<p>Примеры структуры базы: </p>
+<p>example.com.pgp
+example.com/user.pgp
+<a href="mailto:user@example.com.pgp">user@example.com.pgp</a>
+example.com:22.pgp
+example.com:22/user.pgp
+<a href="mailto:user@example.com">user@example.com</a>:22.pgp</p>
+<pre><code class="language-код">Описание:
+
+- example.com.pgp — пароль для любого пользователя
+- example.com/user.pgp — пароль конкретного пользователя
+- user@example.com.pgp — пользователь указан как префикс
+- :22 — указание порта
+
+---
+
+## 2.4 Реализации
+
+### Командная строка
+
+Существует две основные реализации:
+
+- pass — классическая реализация
+- gopass — реализация на языке Go
+
+---
+
+### Графические интерфейсы
+
+Существуют графические интерфейсы:
+
+- qtpass
+- gopass-ui
+- webpass
+
+---
+
+### Android приложения
+
+- Password Store
+- OpenKeychain
+
+---
+
+### Пакеты для Emacs
+
+- pass
+- helm-pass
+- ivy-pass
+
+---
+
+# 3. Управление конфигурационными файлами
+
+Для управления конфигурационными файлами используется chezmoi.
+
+chezmoi позволяет:
+
+- хранить конфигурации в Git
+- синхронизировать настройки между машинами
+- использовать шаблоны
+- автоматически настраивать новую систему
+
+---
+
+## 3.1 Рабочие файлы
+
+Рабочий каталог:
+~/.local/share/chezmoi
+
+```код
+Файл конфигурации:
+~/.config/chezmoi/chezmoi.toml
+
+---
+
+## 3.2 Шаблоны
+
+chezmoi использует Go templates.
+
+Файл считается шаблоном если:
+
+- имеет расширение .tmpl
+- находится в .chezmoitemplates
+
+---
+
+### Пример шаблона
+
+```bash
+{{ if eq .chezmoi.os &quot;linux&quot; }}
+export EDITOR=vim
+{{ else }}
+export EDITOR=vi
+{{ end }}
+
+___
+
+# 4. Ход выполнения работы
+
+## 4.1 Установка pass
+
+Установка программы:
+```bash
+sudo dnf install pass pass-otp
+
+Проверка установки:
+```bash
+pass -version
+
+___
+
+## 4.2 Создание GPG ключа
+
+Проверка существующих ключей:
+```bash
+gpg --list-secret-keys
+
+Создание ключа:
+```bash
+gpg --full-generate-key
+ 
+___
+
+## 4.3 Инициализация хранилища паролей
+```bash
+pass init ‹gpg-id›
+
+После выполнения создаётся каталог:
+```код
+~/•password-store
+
+___
+
+## 4.4 Синхронизация с Git
+Инициализация Git:
+```bash
+pass git init
+
+Добавление удалённого репозитория:
+```bash
+pass git remote add origin git@github.com:&lt;use1
+
+Отправка данных:
+```bash
+pass git push
+
+___
+
+## 4.5 Добавление пароля
+
+Добавление нового пароля:
+```bash
+pass insert example.com/user
+
+Просмотр пароля:
+```bash
+pass
+example.com/user
+
+Генерация нового пароля:
+```bash
+pass generate example.com/user
+
+___
+
+# 5. Установка chezmoi
+
+установка:
+```bash
+sh -c &quot;$(wget -q0- chezmoi.io/get)&quot;
+
+Проверка установки:
+```bash
+chezmoi --version
+
+___
+
+# 6. Создание репозитория
+dotfiles
+Создание репозитория:
+```bash
+gh repo create dotfiles --template=&quot;yamadharma/dotfiles-template&quot; --private
+
+___ 
+
+# 7. Инициализация chezmoi
+```bash
+chezmoi init git@github.com:&lt;username&gt;/dotfiles.git
+
+Просмотр изменений:
+```bash
+ chezmoi diff
+
+Применение изменений:
+```bash
+chezmoi apply -v
+
+___
+
+# 8. Настройка новой машины
+
+Для настройки новой машины достаточно выполнить:
+```bash
+chezmoi init --apply https://github.com/&lt;username&gt;/dotfiles.git
+
+___
+
+# 9. Ежедневная работа c chezmoi
+
+Получение обновлений:
+```bash
+chezmoi update
+
+Просмотр изменений:
+```bash
+chezmoi diff
+
+Применение изменений:
+```bash
+chezmoi apply
+
+___
+
+# 10. Вывод
+
+В ходе выполнения лабораторной работы были изучены:
+- ﻿﻿менеджер паролей pass
+- ﻿﻿использование GPG для шифрования данных
+- ﻿﻿синхронизация паролей через Git
+- ﻿﻿система управления конфигурациями chezmoi
+- ﻿﻿использование шаблонов для настройки различных машин
+Полученные навыки позволяют централи-зованно управлять настройками системы и безопасно хранить пароли.
+</code></pre>
+
+      </body>
+      </html>
+    
